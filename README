@@ -1,358 +1,106 @@
- 🔍 DocMind AI — Document Q&A System
+🔍 DocMind AI — Intelligent Document Q&A System
 
-> Upload any PDF. Ask anything. Get accurate answers in under 2 seconds.
-
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=flat-square)](https://hybrid-rag-app.vercel.app)
-[![React](https://img.shields.io/badge/Frontend-React-61DAFB?style=flat-square)](https://react.dev/)
-[![Groq](https://img.shields.io/badge/LLM-Groq%20%7C%20LLaMA%203.3-orange?style=flat-square)](https://groq.com/)
-[![Vite](https://img.shields.io/badge/Build-Vite-646CFF?style=flat-square)](https://vitejs.dev/)
-
----  #Screenshots
-# 🔍 DocMind AI — Document Q&A System
-
-> Upload any PDF. Ask anything. Get accurate answers in under 2 seconds.
-
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=flat-square)](https://hybrid-rag-app.vercel.app)
-[![React](https://img.shields.io/badge/Frontend-React-61DAFB?style=flat-square)](https://react.dev/)
-[![Groq](https://img.shields.io/badge/LLM-Groq%20%7C%20LLaMA%203.3-orange?style=flat-square)](https://groq.com/)
-[![Vite](https://img.shields.io/badge/Build-Vite-646CFF?style=flat-square)](https://vitejs.dev/)
-
----
-
-## 🚀 Live Demo
-
-👉 **[hybrid-rag-app.vercel.app](https://hybrid-rag-app.vercel.app)**
-
----
-
-## 📸 Screenshots
-
-### Upload screen
-### Processing — page-by-page PDF reading
-![Processing](./screenshots/processing.png)
-
-### Chat mode — ask anything about your document
-![Chat](./screenshots/chat.png)
-
-### Auto Q&A — full document Q&A generated automatically
-![Auto QA](./screenshots/autoqa.png)
-
----
-
-## 📌 What is this?
-
-**DocMind AI** is a full-stack document Q&A system built with React and Groq's LLaMA 3.3 70B. It parses PDFs entirely in the browser using `pdfjs-dist` — no file ever leaves your device — then answers questions and auto-generates Q&A pairs using a retrieval-augmented generation (RAG) approach.
-
-Two modes:
-- **Chat** — ask any question about your document, get answers in real time
-- **Auto Q&A** — automatically generates comprehensive Q&A pairs from the entire document, chunk by chunk
-
----
-
-## ✨ Features
-
-- 📄 **Client-side PDF parsing** — uses `pdfjs-dist`, zero server load, privacy-first
-- ⚡ **Sub-2s response latency** — powered by Groq's ultra-fast LLaMA inference
-- 🤖 **LLaMA 3.3 70B** — state-of-the-art open-source LLM via Groq API
-- 📝 **Auto Q&A generation** — chunks entire document and generates Q&A for every section
-- 💬 **Conversational chat** — understands abbreviations (AI, ML, SVM, CNN etc.)
-- 🌐 **No backend** — fully client-side, deployed on Vercel
-
----
-
-## 🧠 How it works
-
-```
-User uploads PDF
-      │
-      ▼
-pdfjs-dist (browser)
-  extracts text page by page
-      │
-      ▼
-Text passed as context
-  to Groq API
-      │
-      ├─────────────────────┐
-      ▼                     ▼
-  Chat mode            Auto Q&A mode
-  (query + context     (document chunked
-   → single API call)   → Q&A per chunk)
-      │                     │
-      └──────────┬──────────┘
-                 ▼
-        LLaMA 3.3 70B
-        (via Groq API)
-                 │
-                 ▼
-            Answer ✅
-```
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Frontend | React 18, Vite |
-| PDF parsing | pdfjs-dist 4.4 (client-side) |
-| LLM | LLaMA 3.3 70B via Groq API |
-| Icons | lucide-react |
-| Deployment | Vercel |
-
----
-
-## 📁 Project Structure
-
-```
-docmind-ai/
-│
-├── src/
-│   ├── App.jsx           # Upload, chat, auto Q&A logic
-│   └── main.jsx          # React entry point
-│
-├── screenshots/          # App screenshots for README
-│   ├── upload.png
-│   ├── processing.png
-│   ├── chat.png
-│   └── autoqa.png
-│
-├── public/
-├── .env.example
-├── .gitignore
-├── index.html
-├── package.json
-├── vite.config.js
-└── README.md
-```
-
----
-
-## ⚙️ Run Locally
-
-### 1. Clone
-
-```bash
-git clone https://github.com/Vyshugithub-crypto/hybrid-rag-document-qa.git
-cd hybrid-rag-document-qa
-```
-
-### 2. Install dependencies
-
-```bash
-npm install
-```
-
-### 3. Add your API key
-
-```bash
-cp .env.example .env
-# Add your VITE_GROQ_API_KEY
-# Free key at: https://console.groq.com
-```
-
-### 4. Run
-
-```bash
-npm run dev
-```
-
-Open `http://localhost:5173`
-
----
-
-## 🔑 Environment Variables
-
-```env
-VITE_GROQ_API_KEY=your_groq_api_key_here
-```
-
-Get a free key at [console.groq.com](https://console.groq.com)
-
----
-
-## 📊 Results
-
-| Metric | Result |
-|---|---|
-| Response latency | **< 2 seconds** |
-| PDF parsing | **Client-side only** — zero server load |
-| Auto Q&A | **Full document coverage** — chunked processing |
-| Supported input | PDF (text-based + image pages detected) |
-| Cost to run | **Free** — Groq free tier |
-
----
-
-## 👩‍💻 Author
-
-**Vaishnavi Kongalla**
-B.Tech CSE · Sridevi Women's Engineering College, Hyderabad
-[LinkedIn](https://www.linkedin.com/in/vaishnavi-kongalla-9235192ab) · [GitHub](https://github.com/Vyshugithub-crypto)
-
----
-
-## 📄 License
-
-MIT
+Upload any PDF. Ask questions. Get accurate, context-aware answers in seconds.
 
 🚀 Live Demo
 
-👉 **[hybrid-rag-app.vercel.app](https://hybrid-rag-app.vercel.app)**
+👉 https://hybrid-rag-app.vercel.app
 
+📌 Overview
 
+DocMind AI is a modern document question-answering system that enables users to extract insights from PDFs instantly. It uses a Retrieval-Augmented Generation (RAG) approach powered by Groq’s LLaMA 3.3 70B model to deliver fast and accurate responses.
 
-## 📌 What is this?
+The system processes documents directly in the browser, ensuring privacy, speed, and zero backend dependency.
 
-**DocMind AI** is a full-stack document Q&A system built with React and Groq's LLaMA 3.3 70B. It parses PDFs entirely in the browser using `pdfjs-dist` — no file ever leaves your device — then answers questions and auto-generates Q&A pairs using a retrieval-augmented generation (RAG) approach.
-
-Two modes:
-- **Chat** — ask any question about your document, get answers in real time
-- **Auto Q&A** — automatically generates comprehensive Q&A pairs from the entire document, chunk by chunk
-
----
-
- ✨ Features
-
-- 📄 **Client-side PDF parsing** — uses `pdfjs-dist`, zero server load, privacy-first
-- ⚡ **Sub-2s response latency** — powered by Groq's ultra-fast LLaMA inference
-- 🤖 **LLaMA 3.3 70B** — state-of-the-art open-source LLM via Groq API
-- 📝 **Auto Q&A generation** — chunks entire document and generates Q&A for every section
-- 💬 **Conversational chat** — understands abbreviations (AI, ML, SVM, CNN etc.)
-- 🌐 **No backend** — fully client-side, deployed on Vercel
-
----
-
- 🧠 How it works
-
-```
+✨ Key Features
+📄 Client-side PDF Processing
+Extracts text using pdfjs-dist — no data leaves the user’s device.
+⚡ Ultra-fast Responses (<2s)
+Powered by Groq’s high-speed LLM inference.
+🤖 Advanced LLM (LLaMA 3.3 70B)
+Generates context-aware and meaningful answers.
+💬 Interactive Chat Mode
+Ask questions naturally and get instant answers.
+📝 Auto Q&A Generation
+Automatically creates question-answer pairs for entire documents.
+🔒 Privacy-first Design
+Fully browser-based — no server-side document storage.
+🧠 System Workflow
 User uploads PDF
-      │
-      ▼
-pdfjs-dist (browser)
-  extracts text page by page
-      │
-      ▼
-Text passed as context
-  to Groq API
-      │
-      ├─────────────────────┐
-      ▼                     ▼
-  Chat mode            Auto Q&A mode
-  (query + context     (document chunked
-   → single API call)   → Q&A per chunk)
-      │                     │
-      └──────────┬──────────┘
-                 ▼
-        LLaMA 3.3 70B
-        (via Groq API)
-                 │
-                 ▼
-            Answer ✅
-```
-
----
-
- 🛠️ Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Frontend | React 18, Vite |
-| PDF parsing | pdfjs-dist 4.4 (client-side) |
-| LLM | LLaMA 3.3 70B via Groq API |
-| Icons | lucide-react |
-| Deployment | Vercel |
-
----
-
-## 📁 Project Structure
-
-```
+        │
+        ▼
+PDF Parsing (pdfjs-dist)
+        │
+        ▼
+Text Extraction & Chunking
+        │
+        ▼
+Context sent to LLM (Groq API)
+        │
+        ├───────────────┐
+        ▼               ▼
+   Chat Mode       Auto Q&A Mode
+        │               │
+        └───────┬───────┘
+                ▼
+        LLaMA 3.3 70B (LLM)
+                │
+                ▼
+          Generated Answer
+🛠️ Tech Stack
+Layer	Technology
+Frontend	React 18, Vite
+PDF Processing	pdfjs-dist (client-side)
+LLM	LLaMA 3.3 70B (Groq API)
+UI Components	lucide-react
+Deployment	Vercel
+📁 Project Structure
 docmind-ai/
 │
 ├── src/
-│   ├── App.jsx           # Upload, chat, auto Q&A logic
-│   └── main.jsx          # React entry point
+│   ├── App.jsx        # Core logic (upload, chat, Q&A)
+│   └── main.jsx       # Entry point
 │
-├── screenshots/          # App screenshots for README
-│   ├── upload.png
-│   ├── processing.png
-│   ├── chat.png
-│   └── autoqa.png
-│
+├── screenshots/
 ├── public/
 ├── .env.example
-├── .gitignore
-├── index.html
 ├── package.json
-├── vite.config.js
-└── README.md
-```
-
----
-
-## ⚙️ Run Locally
-
-### 1. Clone
-
-```bash
+└── vite.config.js
+⚙️ Setup & Installation
+1. Clone Repository
 git clone https://github.com/Vyshugithub-crypto/hybrid-rag-document-qa.git
 cd hybrid-rag-document-qa
-```
-
-### 2. Install dependencies
-
-```bash
+2. Install Dependencies
 npm install
-```
-
-### 3. Add your API key
-
-```bash
+3. Configure Environment
 cp .env.example .env
-# Add your VITE_GROQ_API_KEY
-# Free key at: https://console.groq.com
-```
 
-### 4. Run
+Add your Groq API key:
 
-```bash
+VITE_GROQ_API_KEY=your_api_key_here
+4. Run Application
 npm run dev
-```
 
-Open `http://localhost:5173`
+Open: http://localhost:5173
 
----
+📊 Performance
+Metric	Result
+Response Time	< 2 seconds
+Processing	Client-side
+Scalability	High (no backend)
+Cost	Free (Groq tier)
+🎯 Key Advantages
+Eliminates manual document reading
+Improves information retrieval accuracy
+Provides intelligent, context-aware answers
+Scalable and lightweight architecture
+👩‍💻 Author
 
-## 🔑 Environment Variables
+Vaishnavi Kongalla
+B.Tech CSE — Sridevi Women’s Engineering College
 
-```env
-VITE_GROQ_API_KEY=your_groq_api_key_here
-```
+🔗 LinkedIn: https://www.linkedin.com/in/vaishnavi-kongalla-9235192ab
+💻 GitHub: https://github.com/Vyshugithub-crypto
+📄 License
 
-Get a free key at [console.groq.com](https://console.groq.com)
-
----
-
-## 📊 Results
-
-| Metric | Result |
-|---|---|
-| Response latency | **< 2 seconds** |
-| PDF parsing | **Client-side only** — zero server load |
-| Auto Q&A | **Full document coverage** — chunked processing |
-| Supported input | PDF (text-based + image pages detected) |
-| Cost to run | **Free** — Groq free tier |
-
----
-
-## 👩‍💻 Author
-
-**Vaishnavi Kongalla**
-B.Tech CSE · Sridevi Women's Engineering College, Hyderabad
-[LinkedIn](https://www.linkedin.com/in/vaishnavi-kongalla-9235192ab) · [GitHub](https://github.com/Vyshugithub-crypto)
-
----
-
-## 📄 License
-
-MIT
+MIT License
