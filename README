@@ -1,0 +1,172 @@
+# 🔍 DocMind AI — Document Q&A System
+
+> Upload any PDF. Ask anything. Get accurate answers in under 2 seconds.
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=flat-square)](https://hybrid-rag-app.vercel.app)
+[![React](https://img.shields.io/badge/Frontend-React-61DAFB?style=flat-square)](https://react.dev/)
+[![Groq](https://img.shields.io/badge/LLM-Groq%20%7C%20LLaMA%203.3-orange?style=flat-square)](https://groq.com/)
+[![Vite](https://img.shields.io/badge/Build-Vite-646CFF?style=flat-square)](https://vitejs.dev/)
+
+---
+
+## 🚀 Live Demo
+
+👉 **[hybrid-rag-app.vercel.app](https://hybrid-rag-app.vercel.app)**
+
+
+
+## 📌 What is this?
+
+**DocMind AI** is a full-stack document Q&A system built with React and Groq's LLaMA 3.3 70B. It parses PDFs entirely in the browser using `pdfjs-dist` — no file ever leaves your device — then answers questions and auto-generates Q&A pairs using a retrieval-augmented generation (RAG) approach.
+
+Two modes:
+- **Chat** — ask any question about your document, get answers in real time
+- **Auto Q&A** — automatically generates comprehensive Q&A pairs from the entire document, chunk by chunk
+
+---
+
+## ✨ Features
+
+- 📄 **Client-side PDF parsing** — uses `pdfjs-dist`, zero server load, privacy-first
+- ⚡ **Sub-2s response latency** — powered by Groq's ultra-fast LLaMA inference
+- 🤖 **LLaMA 3.3 70B** — state-of-the-art open-source LLM via Groq API
+- 📝 **Auto Q&A generation** — chunks entire document and generates Q&A for every section
+- 💬 **Conversational chat** — understands abbreviations (AI, ML, SVM, CNN etc.)
+- 🌐 **No backend** — fully client-side, deployed on Vercel
+
+---
+
+## 🧠 How it works
+
+```
+User uploads PDF
+      │
+      ▼
+pdfjs-dist (browser)
+  extracts text page by page
+      │
+      ▼
+Text passed as context
+  to Groq API
+      │
+      ├─────────────────────┐
+      ▼                     ▼
+  Chat mode            Auto Q&A mode
+  (query + context     (document chunked
+   → single API call)   → Q&A per chunk)
+      │                     │
+      └──────────┬──────────┘
+                 ▼
+        LLaMA 3.3 70B
+        (via Groq API)
+                 │
+                 ▼
+            Answer ✅
+```
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React 18, Vite |
+| PDF parsing | pdfjs-dist 4.4 (client-side) |
+| LLM | LLaMA 3.3 70B via Groq API |
+| Icons | lucide-react |
+| Deployment | Vercel |
+
+---
+
+## 📁 Project Structure
+
+```
+docmind-ai/
+│
+├── src/
+│   ├── App.jsx           # Upload, chat, auto Q&A logic
+│   └── main.jsx          # React entry point
+│
+├── screenshots/          # App screenshots for README
+│   ├── upload.png
+│   ├── processing.png
+│   ├── chat.png
+│   └── autoqa.png
+│
+├── public/
+├── .env.example
+├── .gitignore
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+---
+
+## ⚙️ Run Locally
+
+### 1. Clone
+
+```bash
+git clone https://github.com/Vyshugithub-crypto/hybrid-rag-document-qa.git
+cd hybrid-rag-document-qa
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Add your API key
+
+```bash
+cp .env.example .env
+# Add your VITE_GROQ_API_KEY
+# Free key at: https://console.groq.com
+```
+
+### 4. Run
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:5173`
+
+---
+
+## 🔑 Environment Variables
+
+```env
+VITE_GROQ_API_KEY=your_groq_api_key_here
+```
+
+Get a free key at [console.groq.com](https://console.groq.com)
+
+---
+
+## 📊 Results
+
+| Metric | Result |
+|---|---|
+| Response latency | **< 2 seconds** |
+| PDF parsing | **Client-side only** — zero server load |
+| Auto Q&A | **Full document coverage** — chunked processing |
+| Supported input | PDF (text-based + image pages detected) |
+| Cost to run | **Free** — Groq free tier |
+
+---
+
+## 👩‍💻 Author
+
+**Vaishnavi Kongalla**
+B.Tech CSE · Sridevi Women's Engineering College, Hyderabad
+[LinkedIn](https://www.linkedin.com/in/vaishnavi-kongalla-9235192ab) · [GitHub](https://github.com/Vyshugithub-crypto)
+
+---
+
+## 📄 License
+
+MIT
