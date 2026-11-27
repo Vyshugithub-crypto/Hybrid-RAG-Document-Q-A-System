@@ -5,27 +5,21 @@ import * as pdfjsLib from 'pdfjs-dist';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs';
 
 const callAI = async (messages) => {
-  const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+  const response = await fetch('/api/chat', {
     method: 'POST',
     headers: {
-      'Authorization': `Bearer ${import.meta.env.VITE_GROQ_API_KEY}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({
-      model: 'llama-3.3-70b-versatile',  
-      max_tokens: 1000,
-      messages
-    }),
+    body: JSON.stringify({ messages }),
   });
 
   const data = await response.json();
 
   if (!response.ok) {
-    console.error("API ERROR:", data);
-    throw new Error(data.error?.message || 'API error');
+    throw new Error(data.error || 'API request failed');
   }
 
-  return data.choices?.[0]?.message?.content || "No response";
+  return data.content || 'No response';
 };
 
 function App() {
